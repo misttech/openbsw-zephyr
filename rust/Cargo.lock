@@ -3,6 +3,10 @@
 version = 4
 
 [[package]]
+name = "forkpoint"
+version = "0.1.0"
+
+[[package]]
 name = "openbsw-async"
 version = "0.1.0"
 dependencies = [
@@ -51,6 +55,7 @@ dependencies = [
 name = "openbsw-docan"
 version = "0.1.0"
 dependencies = [
+ "forkpoint",
  "openbsw-async",
  "openbsw-cpp2can",
  "openbsw-timer",
@@ -70,6 +75,7 @@ dependencies = [
 name = "openbsw-logger"
 version = "0.1.0"
 dependencies = [
+ "forkpoint",
  "openbsw-timer",
  "openbsw-util",
 ]
@@ -98,6 +104,7 @@ dependencies = [
 name = "openbsw-uds"
 version = "0.1.0"
 dependencies = [
+ "forkpoint",
  "openbsw-async",
  "openbsw-timer",
  "openbsw-transport",
@@ -105,8 +112,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "openbsw-uds-configuration"
+version = "0.1.0"
+dependencies = [
+ "openbsw-uds",
+]
+
+[[package]]
 name = "openbsw-util"
 version = "0.1.0"
+dependencies = [
+ "forkpoint",
+]
 
 [[package]]
 name = "openbsw-zephyr-ffi"
@@ -128,6 +145,7 @@ dependencies = [
  "openbsw-timer",
  "openbsw-transport",
  "openbsw-uds",
+ "openbsw-uds-configuration",
  "openbsw-util",
  "openbsw-zephyr-ffi",
 ]

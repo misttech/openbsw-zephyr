@@ -20,6 +20,7 @@ use openbsw_uds::{
     TransportConfiguration, UdsLifecycleConnector, set_default_diag_session_manager,
     set_diag_job_root,
 };
+use openbsw_uds_configuration::{APPLICATION_EXTENDED_SESSION_MASK, DIAG_SESSIONS};
 
 use super::transport::TransportSystem;
 use crate::config::{busid, transport_configuration};
@@ -113,7 +114,7 @@ pub struct UdsSystem {
     job_root: DiagJobRoot,
     diagnostic_session_control: DiagnosticSessionControl,
     communication_control: CommunicationControl,
-    configuration: DiagnosisConfiguration<5, 1, 16>,
+    configuration: DiagnosisConfiguration<5, 16>,
     dispatcher: DiagDispatcher<LockType>,
     read_data_by_identifier: ReadDataByIdentifier,
     write_data_by_identifier: WriteDataByIdentifier,
@@ -149,13 +150,14 @@ impl UdsSystem {
                 &this.lifecycle_connector,
                 context,
                 &this.persistence,
+                &DIAG_SESSIONS,
             ),
-            communication_control: CommunicationControl::with_default_mask(),
+            communication_control: CommunicationControl::new(APPLICATION_EXTENDED_SESSION_MASK),
             configuration: DiagnosisConfiguration::new(
                 uds_address,
                 transport_configuration::FUNCTIONAL_ALL_ISO14229,
-                busid::SELFDIAG,
                 transport_configuration::DIAG_PAYLOAD_SIZE,
+                busid::SELFDIAG,
                 true,  // activate outgoing and pending
                 false, // accept all requests
                 true,  // copy functional requests
@@ -225,7 +227,7 @@ impl LifecycleComponent for UdsSystem {
         self.diagnostic_session_control.set_diag_dispatcher(Some(&self.dispatcher));
         self.transport_system.add_transport_layer(&self.dispatcher);
         for job in self.jobs() {
-            let _ = self.dispatcher.add_abstract_diag_job(job);
+            let _ = self.job_root.base().add_abstract_diag_job(job);
         }
         self.transition_done();
     }
@@ -243,7 +245,7 @@ impl LifecycleComponent for UdsSystem {
 
     fn shutdown(&'static self) {
         for job in self.jobs() {
-            self.dispatcher.remove_abstract_diag_job(job);
+            self.job_root.base().remove_abstract_diag_job(job);
         }
         self.diagnostic_session_control.set_diag_dispatcher(None);
         self.diagnostic_session_control.shutdown();

@@ -28,5 +28,6 @@ openbsw-runtime.workspace = true
 openbsw-timer.workspace = true
 openbsw-transport.workspace = true
 openbsw-uds.workspace = true
+openbsw-uds-configuration.workspace = true
 openbsw-util.workspace = true
 openbsw-zephyr-ffi.workspace = true

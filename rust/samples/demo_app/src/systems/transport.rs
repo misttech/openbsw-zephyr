@@ -29,9 +29,14 @@ impl TransportSystem {
                 RouterConfig {
                     selfdiag_bus_id: busid::SELFDIAG,
                     can_bus_id: busid::CAN_0,
-                    functional_address: transport_configuration::FUNCTIONAL_ALL_ISO14229 as u8,
+                    eth_bus_id: None,
+                    functional_address: transport_configuration::FUNCTIONAL_ALL_ISO14229,
                     max_functional_payload:
                         transport_configuration::MAX_FUNCTIONAL_MESSAGE_PAYLOAD_SIZE,
+                    // This demo's TransportConfiguration has no 1-byte address buses.
+                    is_1byte_diag_address_bus: |_| false,
+                    convert_1byte_address_to_2byte: |address| address,
+                    convert_2byte_address_to_1byte: |address| address,
                 },
             ),
         }

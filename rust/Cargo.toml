@@ -26,6 +26,8 @@ openbsw-console = { path = "../../openbsw/rust/console" }
 openbsw-transport = { path = "../../openbsw/rust/transport" }
 openbsw-docan = { path = "../../openbsw/rust/docan" }
 openbsw-uds = { path = "../../openbsw/rust/uds" }
+# The sessions of udsConfiguration; this demo has no application programming session.
+openbsw-uds-configuration = { path = "../../openbsw/rust/uds-configuration", default-features = false }
 openbsw-zephyr-ffi = { path = "zephyr-ffi" }
 openbsw-async-zephyr = { path = "async-zephyr" }
 openbsw-bsp-zephyr = { path = "bsp-zephyr" }
